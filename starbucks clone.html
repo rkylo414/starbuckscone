@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starbucks Coffee Company</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif!important;font-weight:400!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1e3932;font-size:15px;letter-spacing:.1px}
+a{text-decoration:none;color:inherit}
+.navbar{min-height:88px;padding:12px 5%;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.1)}
+.navbar-brand img{width:58px;height:58px;object-fit:contain}
+.nav-link{font-size:13px;letter-spacing:1.2px;margin:0 12px;color:#202020!important;padding:12px 0!important}
+.nav-link:hover,.nav-link.active{color:#00754a!important}
+.nav-right{display:flex;align-items:center;gap:22px;font-size:13px;color:#111}
+.store-link{display:flex;align-items:center;gap:7px}
+.pill-btn{display:inline-block;border:1px solid #111;border-radius:25px;padding:9px 18px;background:#fff;color:#111;font-size:13px}
+.pill-btn.dark{background:#111;color:#fff}
+.pill-btn.green{background:#00754a;color:#fff;border-color:#00754a}
+.pill-btn.white{background:#fff;color:#006241;border-color:#fff}
+.pill-btn:hover{opacity:.82}
+.page{min-height:60vh}
+.home-intro{text-align:center;padding:24px 12px 28px;color:#1e3932}
+.home-intro h1{font-size:25px;margin:0 0 8px}
+.home-intro p{margin:0;color:#555;font-size:14px}
+.hero-row,.promo-row{display:flex;align-items:stretch;width:100%;margin:0 0 28px;min-height:365px}
+.hero-image,.promo-image{width:50%;min-height:365px;object-fit:cover;display:block}
+.hero-copy,.promo-copy{width:50%;background:#006241;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 8%;gap:17px}
+.hero-copy h2{font-size:43px;line-height:1.16;letter-spacing:.5px;margin:0;max-width:520px}
+.hero-copy p,.promo-copy p{font-size:16px;line-height:1.65;margin:0;max-width:510px}
+.hero-copy .pill-btn{margin-top:5px}
+.promo-row{min-height:320px}
+.promo-row .promo-image{min-height:320px}
+.promo-copy{min-height:320px;padding:38px 8%;gap:15px}
+.promo-copy h2{font-size:31px;line-height:1.2;margin:0;letter-spacing:.3px}
+.promo-copy.light{background:#f1f0eb;color:#1e3932}
+.promo-copy.red{background:#a80d2c;color:#fff}
+.promo-copy.green{background:#006241;color:#fff}
+.promo-copy.gold{background:#d6c4a5;color:#1e3932}
+.small-note{text-align:center;padding:10px 15px 40px;font-size:12px;color:#555}
+.about-hero{background:#f1f0eb;padding:42px 7%;text-align:center}
+.about-hero h1{font-size:38px;margin:0 0 18px;line-height:1.2}
+.about-hero p{max-width:850px;margin:0 auto;color:#333;font-size:16px;line-height:1.75}
+.about-feature{display:flex;align-items:stretch;min-height:330px}
+.about-feature img{width:50%;min-height:330px;object-fit:cover}
+.about-copy{width:50%;display:flex;flex-direction:column;justify-content:center;padding:42px 7%;background:#fff}
+.about-copy h2{font-size:30px;line-height:1.2;margin:0 0 15px}
+.about-copy p{font-size:15px;line-height:1.75;color:#454545;margin:0}
+.about-copy.soft{background:#f1f0eb}
+.about-copy.green{background:#006241;color:#fff}
+.about-copy.green p{color:#fff}
+.section-heading{text-align:center;padding:55px 15px 22px}
+.section-heading h2{font-size:34px;margin:0 0 10px}
+.section-heading p{font-size:15px;color:#555;margin:0}
+.rewards-hero{display:flex;align-items:stretch;background:#006241;color:#fff;margin:20px 5% 42px}
+.rewards-hero-copy{width:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:45px 6%;gap:16px}
+.rewards-hero-copy h2{font-size:39px;line-height:1.15;margin:0}
+.rewards-hero-copy p{font-size:16px;line-height:1.65;margin:0}
+.rewards-hero img{width:50%;min-height:300px;object-fit:cover}
+.reward-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:15px 7% 55px}
+.reward-step{text-align:center;padding:10px 18px}
+.reward-symbol{width:62px;height:62px;border-radius:50%;background:#d4e9e2;color:#006241;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px}
+.reward-step h3{font-size:21px;margin:0 0 10px}
+.reward-step p{font-size:14px;line-height:1.65;color:#555;margin:0}
+.levels-wrap{background:#f1f0eb;padding:48px 6% 58px;text-align:center}
+.levels-wrap h2{font-size:31px;margin:0 0 10px}
+.levels-wrap>p{color:#555;margin:0 0 30px;font-size:14px}
+.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1050px;margin:0 auto}
+.level-card{background:#fff;padding:25px 22px;text-align:left;border-radius:4px;min-height:205px}
+.level-card h3{font-size:23px;margin:0 0 8px}
+.level-card .level-stars{font-size:13px;color:#666;margin-bottom:15px}
+.level-card p{font-size:14px;line-height:1.6;color:#444;margin:0}
+.level-card.green-level{border-top:7px solid #00754a}
+.level-card.gold-level{border-top:7px solid #c8a95d}
+.level-card.reserve-level{border-top:7px solid #333}
+.rewards-bottom{text-align:center;padding:45px 15px 58px}
+.rewards-bottom h2{font-size:27px;margin:0 0 12px}
+.rewards-bottom p{font-size:14px;color:#555;margin:0 0 20px}
+.footer{border-top:1px solid #ddd;padding:35px 5% 25px;background:#fff;color:#202020}
+.footer-main{display:flex;justify-content:space-between;gap:35px;padding-bottom:25px}
+.footer-column h3{font-size:16px;margin:0 0 13px}
+.footer-column a{display:block;font-size:13px;color:#555;margin:0 0 10px}
+.footer-column a:hover{color:#00754a}
+.footer-bottom{border-top:1px solid #ddd;padding-top:22px}
+.socials{display:flex;gap:13px;margin-bottom:18px}
+.socials a{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.legal{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
+.legal a{font-size:12px;color:#333}
+.copyright{font-size:12px;color:#777;margin:8px 0 0}
+#about-section,#rewards-section{scroll-margin-top:100px}
+@media(max-width:991px){.navbar{padding:10px 4%}.navbar-collapse{padding-top:12px}.nav-right{padding:12px 0;flex-wrap:wrap}.hero-copy h2{font-size:36px}.footer-main{flex-wrap:wrap}.rewards-hero-copy h2{font-size:32px}}
+@media(max-width:650px){.navbar-brand img{width:48px;height:48px}.hero-row,.promo-row,.about-feature,.rewards-hero{flex-direction:column;min-height:0;margin-bottom:18px}.hero-image,.promo-image,.hero-copy,.promo-copy,.about-feature img,.about-copy,.rewards-hero-copy,.rewards-hero img{width:100%;min-height:250px}.hero-image,.promo-image,.about-feature img,.rewards-hero img{height:260px}.hero-copy{min-height:275px;padding:35px 8%}.hero-copy h2{font-size:34px}.promo-copy{min-height:255px;padding:32px 8%}.promo-copy h2{font-size:27px}.promo-row:nth-of-type(even){flex-direction:column-reverse}.about-hero{padding:35px 7%}.about-hero h1{font-size:31px}.about-copy{padding:34px 8%;min-height:250px}.about-copy h2{font-size:26px}.section-heading{padding:38px 15px 16px}.section-heading h2{font-size:29px}.rewards-hero{margin:15px 4% 25px}.rewards-hero-copy{min-height:245px;padding:34px 8%}.rewards-hero-copy h2{font-size:32px}.reward-steps{grid-template-columns:1fr;gap:27px;padding:10px 8% 40px}.levels-wrap{padding:38px 7%}.levels-wrap h2{font-size:27px}.level-cards{grid-template-columns:1fr}.level-card{min-height:0}.footer{padding:30px 6% 22px}.footer-main{display:grid;grid-template-columns:1fr 1fr;gap:25px}.legal{gap:9px 15px}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid p-0">
+    <a class="navbar-brand" href="#home" onclick="changePage('home');return false;"><img src="https://upload.wikimedia.org/wikipedia/en/5/5e/Starbucks_Corporation_Logo_2011.svg" alt="Starbucks logo"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" id="homeNav" href="#home" onclick="changePage('home');return false;">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" id="aboutNav" href="#about-us" onclick="changePage('about');return false;">ABOUT US</a></li>
+        <li class="nav-item"><a class="nav-link" id="rewardsNav" href="#rewards" onclick="changePage('rewards');return false;">REWARDS</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="store-link" href="https://www.starbucks.com/store-locator"><span>⌖</span> Find a store</a>
+        <a class="pill-btn" href="https://www.starbucks.com/account/signin">Sign in</a>
+        <a class="pill-btn dark" href="https://www.starbucks.com/account/create">Join now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="homePage" class="page">
+  <div class="home-intro">
+    <h1>It's a great day for coffee</h1>
+    <p>Make your day a little brighter with Starbucks.</p>
+  </div>
+  <section class="hero-row">
+    <img class="hero-image" src="https://cloudassets.starbucks.com/is/image/sbuxcorp/HomepageHolidayQuadUS-1" alt="Starbucks holiday drinks">
+    <div class="hero-copy">
+      <h2>Holiday flavors are in town!</h2>
+      <p>Treat yourself to classic flavors like peppermint and caramel brulée or discover a new favorite like indulgent tiramisu.</p>
+      <a class="pill-btn white" href="https://www.starbucks.com/menu">See the holiday menu</a>
+    </div>
+  </section>
+  <section class="promo-row">
+    <div class="promo-copy red">
+      <h2>The Cranberry Bliss® Bar Tray</h2>
+      <p>Share the joy of a Cranberry Bliss® Bar moment with a tray of six blondie cakes layered with cranberries and cream-cheese icing.</p>
+      <a class="pill-btn white" href="https://www.starbucks.com/menu">Order now</a>
+    </div>
+    <img class="promo-image" src="https://cloudassets.starbucks.com/is/image/sbuxcorp/002_CranberryBlissBarTray-HomepageWebsiteStripe-US" alt="Starbucks Cranberry Bliss Bar tray">
+  </section>
+  <section class="promo-row">
+    <img class="promo-image" src="https://cloudassets.starbucks.com/is/image/sbuxcorp/001_HolidayBlend-HomepageWebsiteStripe-IMG-8" alt="Starbucks Holiday Blend 2026 album artwork">
+    <div class="promo-copy light">
+      <h2>The holidays just got a new album</h2>
+      <p>The Starbucks® Holiday Blend album is here, with festive new recordings from established and rising artists, plus one original track.</p>
+      <a class="pill-btn" href="https://starbucks.lnk.to/holidayblend">Listen now</a>
+    </div>
+  </section>
+  <section class="promo-row">
+    <div class="promo-copy gold">
+      <h2>To say “I'm thankful for you”</h2>
+      <p>Treat friends and family to a gift they'll enjoy all the way into the holidays.</p>
+      <a class="pill-btn" href="https://www.starbucks.com/gift">Send an eGift now</a>
+    </div>
+    <img class="promo-image" src="https://cloudassets.starbucks.com/is/image/sbuxcorp/002_ThanksgivingeGift-HomepageWebsiteStripe-IMG" alt="Starbucks Thanksgiving eGift card">
+  </section>
+  <section class="promo-row">
+    <img class="promo-image" src="https://cloudassets.starbucks.com/is/image/sbuxcorp/FY27-Starbucks-Shop-Web-Stripe-MOCK-102926" alt="Woman wearing a Bearista hoodie outside">
+    <div class="promo-copy green">
+      <h2>Holiday gifting made easy with Starbucks® Shop</h2>
+      <p>Discover coffee, drinkware and apparel—including the cutest Bearista™ merch—in our online retail store. Plus, exclusive offerings you won't find anywhere else.</p>
+      <a class="pill-btn white" href="https://www.shop.starbucks.com/">Shop now</a>
+    </div>
+  </section>
+  <div class="small-note">Seasonal offerings and product availability may vary by store.</div>
+</main>
+
+<main id="aboutRewardsPage" class="page" style="display:none">
+  <section id="about-section">
+    <div class="about-hero">
+      <h1>Inspired by Italy, reimagined in Seattle</h1>
+      <p>Our story began in 1971 along the cobblestone streets of Seattle’s historic Pike Place Market. It was here where Starbucks first opened its doors with bins of fresh-roasted whole bean coffee from around the world. Our name was inspired by the classic tale “Moby-Dick,” evoking the seafaring tradition of the early coffee traders.</p>
+    </div>
+    <section class="about-feature">
+      <img src="https://about.starbucks.com/uploads/2024/10/20210817-1912-50th-001-Retouched.jpg" alt="The original Starbucks store at Pike Place Market">
+      <div class="about-copy soft">
+        <h2>Our Heritage</h2>
+        <p>Our next chapter began when Howard Schultz experienced Italy’s cafés on a trip to Milan. He returned to Seattle inspired to bring the warmth and artistry of Italian coffee culture to Starbucks. In 1987, we became a coffeehouse, dedicated to serving exceptional coffee with passion and care.</p>
+      </div>
+    </section>
+    <section class="about-feature">
+      <div class="about-copy">
+        <h2>Coffee & Craft</h2>
+        <p>It takes many hands to craft the perfect cup of coffee—from the farmers who tend to the ripe red coffee cherries, to the master roasters who coax the best from every bean, to the barista who serves it with care. We are committed to quality, creativity and the people who grow our coffee.</p>
+      </div>
+      <img src="https://about.starbucks.com/uploads/2024/11/Starbucks-Espresso-Craft-1-1-1024x693.jpg" alt="Espresso being prepared at Starbucks">
+    </section>
+    <section class="about-feature">
+      <img src="https://about.starbucks.com/uploads/2025/09/Starbucks-Coffeehouse-NYC-Union-Square-East-1-scaled.jpg" alt="Customers spending time together in a Starbucks coffeehouse">
+      <div class="about-copy green">
+        <h2>Our Partners & Communities</h2>
+        <p>We like to say that we are not in the coffee business serving people, but in the people business serving coffee. Our partners are at the heart of the Starbucks experience. We also believe in giving back to the neighborhoods we serve and to the world we share.</p>
+      </div>
+    </section>
+  </section>
+
+  <section id="rewards-section">
+    <div class="section-heading">
+      <h2>Starbucks® Rewards</h2>
+      <p>Free coffee is just the beginning.</p>
+    </div>
+    <section class="rewards-hero">
+      <div class="rewards-hero-copy">
+        <h2>Make every visit more rewarding</h2>
+        <p>Join Starbucks® Rewards to collect Stars, enjoy free treats and unlock more benefits as you go.</p>
+        <a class="pill-btn white" href="https://www.starbucks.com/rewards">Join now</a>
+      </div>
+      <img src="https://content-prod-live.cert.starbucks.com/binary/v2/asset/137-88117.jpg" alt="Starbucks Rewards app with a drink and cake pop">
+    </section>
+    <div class="reward-steps">
+      <div class="reward-step">
+        <div class="reward-symbol">★</div>
+        <h3>Collect Stars</h3>
+        <p>Earn Stars by making eligible purchases and taking part in challenges, offers and games.</p>
+      </div>
+      <div class="reward-step">
+        <div class="reward-symbol">☕</div>
+        <h3>Enjoy free treats</h3>
+        <p>Redeem your Stars for free food, drinks and more. Look forward to a birthday treat every year.</p>
+      </div>
+      <div class="reward-step">
+        <div class="reward-symbol">✦</div>
+        <h3>Unlock benefits</h3>
+        <p>Keep earning Stars to move through the membership levels and enjoy more benefits.</p>
+      </div>
+    </div>
+    <section class="levels-wrap">
+      <h2>Get rewarded for your routine</h2>
+      <p>As your status grows, so do your benefits.</p>
+      <div class="level-cards">
+        <div class="level-card green-level">
+          <h3>Green</h3>
+          <div class="level-stars">Start earning Stars from day one</div>
+          <p>Earn 1 Star per $1 spent, enjoy a birthday treat, and get access to personalized offers and games.</p>
+        </div>
+        <div class="level-card gold-level">
+          <h3>Gold</h3>
+          <div class="level-stars">Earn 500 Stars in a year</div>
+          <p>Earn 1.2 Stars per $1 spent, enjoy extra Double Star Days, and keep your Stars from expiring while you maintain Gold status.</p>
+        </div>
+        <div class="level-card reserve-level">
+          <h3>Reserve</h3>
+          <div class="level-stars">Earn 2,500 Stars in a year</div>
+          <p>Earn 1.7 Stars per $1 spent, enjoy more Double Star Days, and access additional member experiences.</p>
+        </div>
+      </div>
+    </section>
+    <div class="rewards-bottom">
+      <h2>It's even better in the app</h2>
+      <p>Download the Starbucks app to access offers, challenges and your Rewards.</p>
+      <a class="pill-btn green" href="https://www.starbucks.com/rewards">Explore Starbucks Rewards</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-column">
+      <h3>About Us</h3>
+      <a href="#about-us" onclick="changePage('about');return false;">Our Company</a>
+      <a href="https://about.starbucks.com/">Starbucks Stories</a>
+    </div>
+    <div class="footer-column">
+      <h3>Rewards</h3>
+      <a href="#rewards" onclick="changePage('rewards');return false;">Starbucks® Rewards</a>
+      <a href="https://www.starbucks.com/rewards">Join now</a>
+    </div>
+    <div class="footer-column">
+      <h3>Find Us</h3>
+      <a href="https://www.starbucks.com/store-locator">Find a store</a>
+      <a href="https://www.starbucks.com/contact/">Contact us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="socials">
+      <a href="https://www.facebook.com/Starbucks" aria-label="Facebook">f</a>
+      <a href="https://www.instagram.com/starbucks/" aria-label="Instagram">◎</a>
+      <a href="https://www.youtube.com/starbucks" aria-label="YouTube">▶</a>
+      <a href="https://www.tiktok.com/@starbucks" aria-label="TikTok">♪</a>
+    </div>
+    <div class="legal">
+      <a href="https://www.starbucks.com/terms">Privacy Notice</a>
+      <a href="https://www.starbucks.com/terms">Terms of Use</a>
+      <a href="https://www.starbucks.com/">Accessibility</a>
+    </div>
+    <p class="copyright">© 2026 Starbucks Coffee Company. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function changePage(page,updateHistory=true){
+  let showHome=page==='home';
+  document.getElementById('homePage').style.display=showHome?'block':'none';
+  document.getElementById('aboutRewardsPage').style.display=showHome?'none':'block';
+  document.getElementById('homeNav').classList.toggle('active',showHome);
+  document.getElementById('aboutNav').classList.toggle('active',page==='about');
+  document.getElementById('rewardsNav').classList.toggle('active',page==='rewards');
+  let newHash=page==='home'?'#home':page==='rewards'?'#rewards':'#about-us';
+  if(updateHistory && window.location.hash!==newHash){history.pushState(null,'',newHash)}
+  if(showHome){window.scrollTo({top:0,behavior:'smooth'})}
+  else if(page==='rewards'){
+    setTimeout(function(){document.getElementById('rewards-section').scrollIntoView({behavior:'smooth'})},80);
+  }else{
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  let nav=document.getElementById('mainNav');
+  if(nav.classList.contains('show')){bootstrap.Collapse.getOrCreateInstance(nav).hide()}
+}
+window.addEventListener('load',function(){
+  if(window.location.hash==='#rewards'){changePage('rewards',false)}
+  else if(window.location.hash==='#about-us'){changePage('about',false)}
+  else{changePage('home',false)}
+});
+window.addEventListener('popstate',function(){
+  let hash=window.location.hash;
+  if(hash==='#rewards'){changePage('rewards',false)}
+  else if(hash==='#about-us'){changePage('about',false)}
+  else{changePage('home',false)}
+});
+</script>
+</body>
+</html>
